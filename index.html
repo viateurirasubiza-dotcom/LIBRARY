@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌼 ATTENDANCE SYSTEM 📊</title>
+<style>
+/* Body & Canvas */
+body {
+    margin:0;
+    font-family:'Roboto', sans-serif;
+    background:#0a0a0a;
+    color:#fff;
+    min-height:100vh;
+}
+#bgCanvas {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+/* Container */
+.container {
+    max-width:950px;
+    margin:30px auto;
+    padding:20px;
+    position:relative;
+    z-index:1;
+}
+
+/* Headers & cards */
+h1 { text-align:center; margin-bottom:25px; font-weight:700; color:#fff; }
+.card { border-radius:12px; padding:20px; margin-bottom:20px; box-shadow:0 6px 20px rgba(0,0,0,0.3); background: rgba(20,20,20,0.85); }
+
+/* Inputs & buttons */
+input, select, button { width:100%; padding:10px 12px; margin-top:10px; border-radius:8px; border:1px solid #555; font-size:15px;}
+input, select { background:#222; color:#fff; }
+input:focus, select:focus {border-color:#0ff; box-shadow:0 0 10px rgba(0,255,255,0.3);}
+button { font-weight:bold; cursor:pointer; border:none; }
+
+/* Submit button */
+#submitBtn{
+    background: linear-gradient(90deg, #6fcf97, #34a853);
+    color:#fff;
+}
+#submitBtn:hover{opacity:0.9;}
+
+/* Download Full Table */
+#downloadPdfBtn{
+    background: linear-gradient(90deg, #56ccf2, #2f80ed);
+    color:#fff;
+}
+#downloadPdfBtn:hover{opacity:0.9;}
+
+/* Table */
+table { width:100%; border-collapse:collapse; margin-top:15px; display:none; border-radius:8px; overflow:hidden;}
+th, td { padding:12px; border:1px solid #333; text-align:center; }
+th { background: linear-gradient(90deg, #81ecec, #00cec9); color:#000; font-weight:600; }
+tr:nth-child(even) { background: rgba(30,30,30,0.7); }
+tr:nth-child(odd) { background: rgba(50,50,50,0.6); }
+tr:hover { background: rgba(100,200,255,0.2); }
+
+/* Buttons for actions */
+.checkoutBtn { background-color: #e17055; color: #fff; font-weight: bold; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.summaryBtn { background-color: #00cec9; color: #000; font-weight: bold; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.checkoutBtn:hover, .summaryBtn:hover { opacity:0.9; }
+
+/* Status */
+.present { color: #00b894; font-weight: bold; }
+
+/* Modal styling */
+.modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.7); }
+.modal-content { background: #111; margin: 10% auto; padding: 20px; border-radius: 12px; width: 90%; max-width: 700px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+.modal-content table { width: 100%; margin-top: 15px; border-collapse: collapse; max-height: 300px; display: block; overflow-y: auto; }
+.modal-content th, .modal-content td { border: 1px solid #333; padding: 10px; text-align: center; }
+.modal-content th { background: linear-gradient(90deg,#81ecec,#00cec9); color:#000; }
+
+#downloadSummaryBtn {
+    background: linear-gradient(90deg, #ff7675, #fab1a0);
+    color: #000;
+    font-weight: bold;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+}
+#downloadSummaryBtn:hover { opacity:0.9; }
+
+.close { color: #e17055; float: right; font-size: 24px; font-weight: bold; cursor: pointer; }
+.close:hover { color: #d63031; }
+
+.toast { position:fixed; top:20px; right:20px; background:rgba(50,50,50,0.85); color:#fff; padding:10px 15px; border-radius:8px; display:none;}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<div class="container">
+<h1>🌼 ATTENDANCE SYSTEM 📊💻</h1>
+
+<div class="card" id="loginCard">
+<label>Role:</label>
+<select id="roleSelect">
+<option value="teacher">Teacher 👩‍🏫</option>
+<option value="admin">Admin 🧑‍💼</option>
+</select>
+
+<input type="text" id="teacherName" placeholder="Enter your name 🧑">
+<input type="text" id="subject" placeholder="Enter subject 📚">
+<input type="text" id="projectorName" placeholder="Enter projector name 💻">
+
+<input type="text" id="adminPhone" placeholder="Admin Phone +250..." style="display:none;">
+<input type="text" id="adminCode" placeholder="Enter OTP code" style="display:none;">
+
+<button id="submitBtn">Submit ✅</button>
+<button id="downloadPdfBtn" style="display:none;">Download Full PDF 📥</button>
+</div>
+
+<div class="card">
+<table id="attendanceTable">
+<thead>
+<tr>
+<th>Name 🧑</th>
+<th>Subject 📚</th>
+<th>Projector 💻</th>
+<th>Status ✅</th>
+<th>Date 📅</th>
+<th>Check-in ⏱️</th>
+<th>Check-out ⏱️</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div id="summaryModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>👀 Teacher Summary</h3>
+    <table id="summaryTable">
+      <thead>
+        <tr>
+          <th>Name 🧑</th>
+          <th>Subject 📚</th>
+          <th>Projector 💻</th>
+          <th>Status ✅</th>
+          <th>Date 📅</th>
+          <th>Check-in ⏱️</th>
+          <th>Check-out ⏱️</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button id="downloadSummaryBtn">Download Summary PDF 📥</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+// Neon background particles
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let w,h;
+function resizeCanvas(){ w=canvas.width=window.innerWidth; h=canvas.height=window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+let particles=[];
+for(let i=0;i<150;i++){
+    particles.push({
+        x:Math.random()*w,
+        y:Math.random()*h,
+        vx:(Math.random()-0.5)*1.2,
+        vy:(Math.random()-0.5)*1.2,
+        size:Math.random()*2+1,
+        color:`hsl(${Math.random()*360},80%,60%)`
+    });
+}
+function animate(){
+    ctx.clearRect(0,0,w,h);
+    particles.forEach(p=>{
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.x<0||p.x>w)p.vx*=-1;
+        if(p.y<0||p.y>h)p.vy*=-1;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fillStyle=p.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = p.color;
+        ctx.fill();
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+// Toast
+const showToast=(msg)=>{ const toast=document.getElementById('toast'); toast.textContent=msg; toast.style.display='block'; setTimeout(()=>{toast.style.display='none';},2000); }
+
+// Elements
+const roleSelect=document.getElementById('roleSelect');
+const teacherName=document.getElementById('teacherName');
+const subject=document.getElementById('subject');
+const projectorName=document.getElementById('projectorName');
+const adminPhone=document.getElementById('adminPhone');
+const adminCode=document.getElementById('adminCode');
+const submitBtn=document.getElementById('submitBtn');
+const downloadBtn=document.getElementById('downloadPdfBtn');
+const table=document.getElementById('attendanceTable');
+const tableBody=document.querySelector('#attendanceTable tbody');
+const summaryModal = document.getElementById('summaryModal');
+const summaryTableBody = document.querySelector('#summaryTable tbody');
+const downloadSummaryBtn = document.getElementById('downloadSummaryBtn');
+const spanClose = document.querySelector('.close');
+
+let attendanceData=[];
+
+// Role switch
+roleSelect.addEventListener('change',()=>{
+    if(roleSelect.value==='admin'){
+        adminPhone.style.display='block';
+        adminCode.style.display='block';
+        teacherName.style.display='none';
+        subject.style.display='none';
+        projectorName.style.display='none';
+        downloadBtn.style.display='none';
+        table.style.display='none';
+    } else {
+        adminPhone.style.display='none';
+        adminCode.style.display='none';
+        teacherName.style.display='block';
+        subject.style.display='block';
+        projectorName.style.display='block';
+        downloadBtn.style.display='none';
+        table.style.display='none';
+    }
+});
+
+// Attendance entry with automatic date
+function addEntry(name, sub, proj){
+    let now = new Date();
+    let date = now.toLocaleDateString(); // Automatic date
+    return {name,sub,projector:proj,status:'Present',date,checkIn:now.toLocaleTimeString(),checkOut:null};
+}
+
+// Render Admin table
+function renderAdmin(){
+    tableBody.innerHTML='';
+    attendanceData.forEach((e,index)=>{
+        let row=document.createElement('tr');
+        row.innerHTML=`
+        <td>${e.name}</td>
+        <td>${e.sub}</td>
+        <td>${e.projector}</td>
+        <td class="present">${e.status}</td>
+        <td>${e.date}</td>
+        <td>${e.checkIn}</td>
+        <td>${e.checkOut || '-'}</td>
+        <td>
+          <button class="checkoutBtn" onclick="setCheckOut(${index})">Check-out ⏱️</button>
+          <button class="summaryBtn" onclick="showTeacherSummary('${e.name}')">View Summary 👀</button>
+        </td>
+        `;
+        tableBody.appendChild(row);
+    });
+    table.style.display='table';
+}
+
+// Check-out
+function setCheckOut(index){
+    let now = new Date();
+    attendanceData[index].checkOut = now.toLocaleTimeString();
+    renderAdmin();
+    showToast(`Check-out set for ${attendanceData[index].name}`);
+}
+
+// Show summary table
+function showTeacherSummary(name){
+    summaryTableBody.innerHTML='';
+    const teacherEntries = attendanceData.filter(e=>e.name===name);
+    if(teacherEntries.length===0){
+        let row = document.createElement('tr');
+        row.innerHTML=`<td colspan="7">No attendance records found 📄</td>`;
+        summaryTableBody.appendChild(row);
+    } else {
+        teacherEntries.forEach(e=>{
+            let row=document.createElement('tr');
+            row.innerHTML=`
+            <td>${e.name}</td>
+            <td>${e.sub}</td>
+            <td>${e.projector}</td>
+            <td class="present">${e.status}</td>
+            <td>${e.date}</td>
+            <td>${e.checkIn}</td>
+            <td>${e.checkOut || '-'}</td>`;
+            summaryTableBody.appendChild(row);
+        });
+    }
+    summaryModal.style.display="block";
+}
+
+// Close modal
+spanClose.onclick = function() { summaryModal.style.display = "none"; }
+window.onclick = function(event) { if(event.target==summaryModal) summaryModal.style.display="none"; }
+
+// Download summary PDF
+downloadSummaryBtn.onclick = function(){
+    const { jsPDF } = window.jspdf || {};
+    if(!jsPDF){showToast("jsPDF not loaded"); return;}
+    let rows=[...summaryTableBody.querySelectorAll('tr')].map(tr=>[...tr.children].map(td=>td.textContent));
+    if(rows.length===0){showToast("No summary to download"); return;}
+    let doc = new jsPDF();
+    doc.autoTable({head:[['Name','Subject','Projector','Status','Date','Check-in','Check-out']],body:rows});
+    doc.save("teacher_summary.pdf");
+}
+
+// Submit
+submitBtn.onclick=()=>{
+    if(roleSelect.value==='teacher'){
+        if(!teacherName.value || !subject.value || !projectorName.value){showToast("Fill all fields"); return;}
+        attendanceData.push(addEntry(teacherName.value,subject.value,projectorName.value));
+        showToast("Attendance recorded!");
+        teacherName.value=''; subject.value=''; projectorName.value='';
+    } else {
+        const testPhone='+250794476085';
+        const testCode='123456';
+        if(adminPhone.value===testPhone && adminCode.value===testCode){
+            renderAdmin();
+            downloadBtn.style.display='block';
+            showToast("Admin login successful 🎉");
+        } else showToast("Unauthorized number or code ❌");
+    }
+}
+
+// Download full PDF
+downloadBtn.onclick=()=>{
+    const { jsPDF } = window.jspdf || {};
+    if(!jsPDF){showToast("jsPDF not loaded"); return;}
+    let rows = attendanceData.map(e=>[e.name,e.sub,e.projector,e.status,e.date,e.checkIn,e.checkOut||'-']);
+    let doc = new jsPDF();
+    doc.autoTable({head:[['Name','Subject','Projector','Status','Date','Check-in','Check-out']],body:rows});
+    doc.save("full_attendance.pdf");
+}
+</script>
+</body>
+</html>
