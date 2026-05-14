@@ -3,353 +3,1177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🌼 ATTENDANCE SYSTEM 📊</title>
+<title>Student Report System</title>
+
 <style>
-/* Body & Canvas */
-body {
-    margin:0;
-    font-family:'Roboto', sans-serif;
-    background:#0a0a0a;
-    color:#fff;
-    min-height:100vh;
-}
-#bgCanvas {
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    z-index:-1;
+/* FUTURISTIC LIVE NEON LOGIN */
+
+body{
+font-family:Arial;
+background:#050510;
+margin:0;
+padding:20px;
+overflow-x:hidden;
+position:relative;
+min-height:100vh;
+color:white;
 }
 
-/* Container */
-.container {
-    max-width:950px;
-    margin:30px auto;
-    padding:20px;
-    position:relative;
-    z-index:1;
+/* LIVE PARTICLES */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle,#00ffff88 2px,transparent 3px),
+radial-gradient(circle,#ff00ff88 2px,transparent 3px),
+radial-gradient(circle,#00ff8888 2px,transparent 3px);
+background-size:120px 120px;
+animation:particlesMove 25s linear infinite;
+z-index:-2;
+opacity:0.5;
 }
 
-/* Headers & cards */
-h1 { text-align:center; margin-bottom:25px; font-weight:700; color:#fff; }
-.card { border-radius:12px; padding:20px; margin-bottom:20px; box-shadow:0 6px 20px rgba(0,0,0,0.3); background: rgba(20,20,20,0.85); }
-
-/* Inputs & buttons */
-input, select, button { width:100%; padding:10px 12px; margin-top:10px; border-radius:8px; border:1px solid #555; font-size:15px;}
-input, select { background:#222; color:#fff; }
-input:focus, select:focus {border-color:#0ff; box-shadow:0 0 10px rgba(0,255,255,0.3);}
-button { font-weight:bold; cursor:pointer; border:none; }
-
-/* Submit button */
-#submitBtn{
-    background: linear-gradient(90deg, #6fcf97, #34a853);
-    color:#fff;
+body::after{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+linear-gradient(120deg,#000000ee,#050520ee,#000000ee);
+z-index:-3;
 }
-#submitBtn:hover{opacity:0.9;}
 
-/* Download Full Table */
-#downloadPdfBtn{
-    background: linear-gradient(90deg, #56ccf2, #2f80ed);
-    color:#fff;
+/* PARTICLES ANIMATION */
+@keyframes particlesMove{
+0%{
+transform:translate(0,0);
 }
-#downloadPdfBtn:hover{opacity:0.9;}
-
-/* Table */
-table { width:100%; border-collapse:collapse; margin-top:15px; display:none; border-radius:8px; overflow:hidden;}
-th, td { padding:12px; border:1px solid #333; text-align:center; }
-th { background: linear-gradient(90deg, #81ecec, #00cec9); color:#000; font-weight:600; }
-tr:nth-child(even) { background: rgba(30,30,30,0.7); }
-tr:nth-child(odd) { background: rgba(50,50,50,0.6); }
-tr:hover { background: rgba(100,200,255,0.2); }
-
-/* Buttons for actions */
-.checkoutBtn { background-color: #e17055; color: #fff; font-weight: bold; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-.summaryBtn { background-color: #00cec9; color: #000; font-weight: bold; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-.checkoutBtn:hover, .summaryBtn:hover { opacity:0.9; }
-
-/* Status */
-.present { color: #00b894; font-weight: bold; }
-
-/* Modal styling */
-.modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.7); }
-.modal-content { background: #111; margin: 10% auto; padding: 20px; border-radius: 12px; width: 90%; max-width: 700px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
-.modal-content table { width: 100%; margin-top: 15px; border-collapse: collapse; max-height: 300px; display: block; overflow-y: auto; }
-.modal-content th, .modal-content td { border: 1px solid #333; padding: 10px; text-align: center; }
-.modal-content th { background: linear-gradient(90deg,#81ecec,#00cec9); color:#000; }
-
-#downloadSummaryBtn {
-    background: linear-gradient(90deg, #ff7675, #fab1a0);
-    color: #000;
-    font-weight: bold;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-top: 15px;
-    width: 100%;
+100%{
+transform:translate(-300px,-300px);
 }
-#downloadSummaryBtn:hover { opacity:0.9; }
+}
 
-.close { color: #e17055; float: right; font-size: 24px; font-weight: bold; cursor: pointer; }
-.close:hover { color: #d63031; }
+/* LOGIN BOX */
+.login-box{
+max-width:420px;
+margin:80px auto;
+padding:35px;
+border-radius:20px;
+background:rgba(10,10,30,0.75);
+backdrop-filter:blur(12px);
+border:1px solid #00ffff55;
+box-shadow:
+0 0 15px #00ffff88,
+0 0 35px #00ffff55,
+0 0 60px #ff00ff33;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
 
-.toast { position:fixed; top:20px; right:20px; background:rgba(50,50,50,0.85); color:#fff; padding:10px 15px; border-radius:8px; display:none;}
+/* NEON BORDER EFFECT */
+.login-box::before{
+content:"";
+position:absolute;
+top:-50%;
+left:-50%;
+width:200%;
+height:200%;
+background:conic-gradient(
+from 0deg,
+transparent,
+#00ffff,
+transparent,
+#ff00ff,
+transparent
+);
+animation:rotateBorder 6s linear infinite;
+z-index:-1;
+}
+
+.login-box::after{
+content:"";
+position:absolute;
+inset:3px;
+background:rgba(5,5,20,0.95);
+border-radius:18px;
+z-index:-1;
+}
+
+@keyframes rotateBorder{
+100%{
+transform:rotate(360deg);
+}
+}
+
+/* TITLE */
+.login-box h2{
+font-size:28px;
+margin-bottom:25px;
+color:#00ffff;
+text-shadow:
+0 0 10px #00ffff,
+0 0 20px #00ffff;
+letter-spacing:2px;
+}
+
+/* INPUTS */
+.login-box input{
+width:90%;
+padding:14px;
+margin:10px 0;
+border:none;
+outline:none;
+border-radius:10px;
+background:#0d0d25;
+color:white;
+font-size:15px;
+box-shadow:
+inset 0 0 10px #00ffff33,
+0 0 8px #00ffff44;
+transition:0.3s;
+}
+
+.login-box input:focus{
+transform:scale(1.03);
+box-shadow:
+0 0 15px #00ffff,
+0 0 30px #00ffff88;
+}
+
+/* BUTTON */
+.login-box button{
+width:95%;
+padding:14px;
+margin-top:15px;
+border:none;
+border-radius:12px;
+background:linear-gradient(90deg,#00ffff,#ff00ff);
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+box-shadow:
+0 0 15px #00ffff88,
+0 0 25px #ff00ff55;
+}
+
+.login-box button:hover{
+transform:translateY(-3px) scale(1.02);
+box-shadow:
+0 0 20px #00ffff,
+0 0 40px #ff00ff;
+}
+
+/* MAIN CONTAINER */
+.container{
+max-width:1200px;
+margin:auto;
+background:rgba(255,255,255,0.95);
+padding:20px;
+border-radius:10px;
+color:black;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+
+.login-box{
+margin-top:40px;
+padding:25px;
+}
+
+.login-box h2{
+font-size:22px;
+}
+
+}
+body{
+font-family:Arial;
+background:#f4f4f4;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+input,select,button{
+padding:7px;
+margin:4px;
+}
+
+button{
+cursor:pointer;
+}
+
+.report{
+border:3px solid #000;
+padding:15px;
+margin-top:20px;
+background:white;
+}
+
+.header-top{
+text-align:center;
+font-size:20px;
+font-weight:bold;
+color:green;
+}
+
+.sub-header{
+text-align:center;
+font-size:12px;
+margin-bottom:10px;
+}
+
+.line-input{
+display:flex;
+justify-content:space-between;
+gap:10px;
+margin:6px 0;
+font-size:13px;
+font-weight:bold;
+}
+
+.line-input span{
+flex:1;
+border-bottom:1px dotted #000;
+padding-left:5px;
+}
+
+.term-title{
+margin-top:10px;
+background:#eee;
+padding:6px;
+font-weight:bold;
+border-left:5px solid green;
+}
+
+.table-report{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+font-size:11px;
+}
+
+.table-report th,.table-report td{
+border:1px solid #000;
+padding:4px;
+text-align:center;
+white-space:nowrap;
+}
+
+.subject-col{
+text-align:left;
+padding-left:6px;
+}
+
+.action-btn{
+padding:5px 10px;
+border:none;
+color:white;
+}
+
+.view-btn{
+background:green;
+}
+
+.delete-btn{
+background:red;
+}
+
+.login-box{
+max-width:400px;
+margin:80px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.login-box h2{
+margin-bottom:20px;
+}
+
+.logout-btn{
+background:red;
+color:white;
+border:none;
+padding:8px 15px;
+float:right;
+}
+
+@media print{
+body *{
+visibility:hidden;
+}
+
+#report,#report *{
+visibility:visible;
+}
+
+#report{
+position:absolute;
+left:0;
+top:0;
+width:100%;
+background:white;
+}
+
+button{
+display:none !important;
+}
+
+.table-report{
+font-size:10px;
+}
+
+@page{
+size:A4 landscape;
+margin:10mm;
+}
+}
 </style>
 </head>
+
 <body>
 
-<canvas id="bgCanvas"></canvas>
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-box">
+<h2>STUDENTS MIS </h2>
+
+<input type="text" id="username" placeholder="Username"><br>
+<input type="password" id="password" placeholder="Password"><br>
+
+<button onclick="login()">Login</button>
+
+<p>
+<b></b>  <br>
+<b></b>
+</p>
+</div>
+
+<!-- MAIN SYSTEM -->
+<div id="mainSystem" style="display:none;">
 
 <div class="container">
-<h1>🌼 ATTENDANCE SYSTEM 📊💻</h1>
 
-<div class="card" id="loginCard">
-<label>Role:</label>
-<select id="roleSelect">
-<option value="teacher">Teacher 👩‍🏫</option>
-<option value="admin">Admin 🧑‍💼</option>
+<button class="logout-btn" onclick="logout()">Logout</button>
+
+<h2>Student Report System</h2>
+
+<input type="text" id="name" placeholder="Student Name">
+
+<select id="class">
+<option value="">Select Class</option>
+<option>P1</option>
+<option>P2</option>
+<option>P3</option>
+<option>P4</option>
+<option>P5</option>
+<option>P6</option>
+<option>S1</option>
+<option>S2</option>
+<option>S3</option>
+<option>S4</option>
+<option>S5</option>
+<option>S6</option>
 </select>
 
-<input type="text" id="teacherName" placeholder="Enter your name 🧑">
-<input type="text" id="subject" placeholder="Enter subject 📚">
-<input type="text" id="projectorName" placeholder="Enter projector name 💻">
+<input type="text" id="sdms" placeholder="SDMS Number">
 
-<input type="text" id="adminPhone" placeholder="Admin Phone +250..." style="display:none;">
-<input type="text" id="adminCode" placeholder="Enter OTP code" style="display:none;">
+<select id="term">
+<option value="TERM1">TERM 1</option>
+<option value="TERM2">TERM 2</option>
+<option value="TERM3">TERM 3</option>
+</select>
 
-<button id="submitBtn">Submit ✅</button>
-<button id="downloadPdfBtn" style="display:none;">Download Full PDF 📥</button>
-</div>
+<h3>Enter Marks</h3>
 
-<div class="card">
-<table id="attendanceTable">
-<thead>
+<div id="marks"></div>
+
+<button onclick="saveStudent()">Save Student</button>
+<button onclick="clearForm()">Clear</button>
+<button onclick="clearAll()">Delete All</button>
+<button onclick="hideReport()">Hide Report</button>
+<button onclick="addSubject()">Add Subject</button>
+<button onclick="printAllReports()">Print All Reports</button>
+
+<h3>Saved Students</h3>
+
+<table border="1" width="100%">
 <tr>
-<th>Name 🧑</th>
-<th>Subject 📚</th>
-<th>Projector 💻</th>
-<th>Status ✅</th>
-<th>Date 📅</th>
-<th>Check-in ⏱️</th>
-<th>Check-out ⏱️</th>
-<th>Actions</th>
+<th>Name</th>
+<th>Class</th>
+<th>SDMS</th>
+<th>Term</th>
+<th>Action</th>
 </tr>
-</thead>
-<tbody></tbody>
+
+<tbody id="list"></tbody>
 </table>
+
+<div id="report"></div>
+
 </div>
-
-<div id="summaryModal" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <h3>👀 Teacher Summary</h3>
-    <table id="summaryTable">
-      <thead>
-        <tr>
-          <th>Name 🧑</th>
-          <th>Subject 📚</th>
-          <th>Projector 💻</th>
-          <th>Status ✅</th>
-          <th>Date 📅</th>
-          <th>Check-in ⏱️</th>
-          <th>Check-out ⏱️</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-    <button id="downloadSummaryBtn">Download Summary PDF 📥</button>
-  </div>
 </div>
-
-<div id="toast" class="toast"></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
 
 <script>
-// Neon background particles
-const canvas = document.getElementById('bgCanvas');
-const ctx = canvas.getContext('2d');
-let w,h;
-function resizeCanvas(){ w=canvas.width=window.innerWidth; h=canvas.height=window.innerHeight; }
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-let particles=[];
-for(let i=0;i<150;i++){
-    particles.push({
-        x:Math.random()*w,
-        y:Math.random()*h,
-        vx:(Math.random()-0.5)*1.2,
-        vy:(Math.random()-0.5)*1.2,
-        size:Math.random()*2+1,
-        color:`hsl(${Math.random()*360},80%,60%)`
-    });
+
+/* LOGIN SYSTEM */
+
+function login(){
+
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(user==="admin" && pass==="1234"){
+
+localStorage.setItem("loggedIn","true");
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("mainSystem").style.display="block";
+
+}else{
+alert("Wrong Username or Password");
 }
-function animate(){
-    ctx.clearRect(0,0,w,h);
-    particles.forEach(p=>{
-        p.x+=p.vx; p.y+=p.vy;
-        if(p.x<0||p.x>w)p.vx*=-1;
-        if(p.y<0||p.y>h)p.vy*=-1;
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-        ctx.fillStyle=p.color;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = p.color;
-        ctx.fill();
-    });
-    requestAnimationFrame(animate);
 }
-animate();
 
-// Toast
-const showToast=(msg)=>{ const toast=document.getElementById('toast'); toast.textContent=msg; toast.style.display='block'; setTimeout(()=>{toast.style.display='none';},2000); }
+function logout(){
 
-// Elements
-const roleSelect=document.getElementById('roleSelect');
-const teacherName=document.getElementById('teacherName');
-const subject=document.getElementById('subject');
-const projectorName=document.getElementById('projectorName');
-const adminPhone=document.getElementById('adminPhone');
-const adminCode=document.getElementById('adminCode');
-const submitBtn=document.getElementById('submitBtn');
-const downloadBtn=document.getElementById('downloadPdfBtn');
-const table=document.getElementById('attendanceTable');
-const tableBody=document.querySelector('#attendanceTable tbody');
-const summaryModal = document.getElementById('summaryModal');
-const summaryTableBody = document.querySelector('#summaryTable tbody');
-const downloadSummaryBtn = document.getElementById('downloadSummaryBtn');
-const spanClose = document.querySelector('.close');
+localStorage.removeItem("loggedIn");
 
-let attendanceData=[];
+document.getElementById("loginPage").style.display="block";
+document.getElementById("mainSystem").style.display="none";
+}
 
-// Role switch
-roleSelect.addEventListener('change',()=>{
-    if(roleSelect.value==='admin'){
-        adminPhone.style.display='block';
-        adminCode.style.display='block';
-        teacherName.style.display='none';
-        subject.style.display='none';
-        projectorName.style.display='none';
-        downloadBtn.style.display='none';
-        table.style.display='none';
-    } else {
-        adminPhone.style.display='none';
-        adminCode.style.display='none';
-        teacherName.style.display='block';
-        subject.style.display='block';
-        projectorName.style.display='block';
-        downloadBtn.style.display='none';
-        table.style.display='none';
-    }
+function checkLogin(){
+
+if(localStorage.getItem("loggedIn")==="true"){
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("mainSystem").style.display="block";
+
+}else{
+
+document.getElementById("loginPage").style.display="block";
+document.getElementById("mainSystem").style.display="none";
+}
+}
+
+/* REPORT SYSTEM */
+
+const subjects=[
+"MATHEMATICS",
+"ENGLISH",
+"IKINYARWANDA",
+"SCIENCE",
+"SOCIAL STUDIES",
+"FRENCH",
+"P.E",
+"C.A"
+];
+
+function render(){
+
+let html="";
+
+subjects.forEach(sub=>{
+
+let limit=(sub==="P.E"||sub==="C.A")?10:50;
+
+html+=`
+<div>
+<b>${sub}</b>
+
+Mid/${limit}
+<input type="number" id="${sub}_mid" min="0" max="${limit}" style="width:60px">
+
+Exam/${limit}
+<input type="number" id="${sub}_exam" min="0" max="${limit}" style="width:60px">
+</div>
+`;
+
 });
 
-// Attendance entry with automatic date
-function addEntry(name, sub, proj){
-    let now = new Date();
-    let date = now.toLocaleDateString(); // Automatic date
-    return {name,sub,projector:proj,status:'Present',date,checkIn:now.toLocaleTimeString(),checkOut:null};
+document.getElementById("marks").innerHTML=html;
 }
 
-// Render Admin table
-function renderAdmin(){
-    tableBody.innerHTML='';
-    attendanceData.forEach((e,index)=>{
-        let row=document.createElement('tr');
-        row.innerHTML=`
-        <td>${e.name}</td>
-        <td>${e.sub}</td>
-        <td>${e.projector}</td>
-        <td class="present">${e.status}</td>
-        <td>${e.date}</td>
-        <td>${e.checkIn}</td>
-        <td>${e.checkOut || '-'}</td>
-        <td>
-          <button class="checkoutBtn" onclick="setCheckOut(${index})">Check-out ⏱️</button>
-          <button class="summaryBtn" onclick="showTeacherSummary('${e.name}')">View Summary 👀</button>
-        </td>
-        `;
-        tableBody.appendChild(row);
-    });
-    table.style.display='table';
+function remark(avg){
+
+if(avg>=80) return "Excellent";
+if(avg>=70) return "Very Good";
+if(avg>=60) return "Good";
+if(avg>=50) return "Pass";
+
+return "Fail";
 }
 
-// Check-out
-function setCheckOut(index){
-    let now = new Date();
-    attendanceData[index].checkOut = now.toLocaleTimeString();
-    renderAdmin();
-    showToast(`Check-out set for ${attendanceData[index].name}`);
+function saveStudent(){
+
+let name=document.getElementById("name").value.trim();
+let cls=document.getElementById("class").value;
+let sdms=document.getElementById("sdms").value.trim();
+let term=document.getElementById("term").value;
+
+if(name===""||cls===""){
+alert("Enter student name and class");
+return;
 }
 
-// Show summary table
-function showTeacherSummary(name){
-    summaryTableBody.innerHTML='';
-    const teacherEntries = attendanceData.filter(e=>e.name===name);
-    if(teacherEntries.length===0){
-        let row = document.createElement('tr');
-        row.innerHTML=`<td colspan="7">No attendance records found 📄</td>`;
-        summaryTableBody.appendChild(row);
-    } else {
-        teacherEntries.forEach(e=>{
-            let row=document.createElement('tr');
-            row.innerHTML=`
-            <td>${e.name}</td>
-            <td>${e.sub}</td>
-            <td>${e.projector}</td>
-            <td class="present">${e.status}</td>
-            <td>${e.date}</td>
-            <td>${e.checkIn}</td>
-            <td>${e.checkOut || '-'}</td>`;
-            summaryTableBody.appendChild(row);
-        });
-    }
-    summaryModal.style.display="block";
+let students=JSON.parse(localStorage.getItem("students")||"[]");
+
+let data={
+id:Date.now()+Math.random(),
+name:name,
+class:cls,
+sdms:sdms,
+term:term,
+marks:{}
+};
+
+for(let sub of subjects){
+
+let mid=+document.getElementById(sub+"_mid").value||0;
+let exam=+document.getElementById(sub+"_exam").value||0;
+
+let max=(sub==="P.E"||sub==="C.A")?10:50;
+
+if(mid>max||exam>max){
+
+alert(sub+" max is "+max+"/"+max);
+return;
 }
 
-// Close modal
-spanClose.onclick = function() { summaryModal.style.display = "none"; }
-window.onclick = function(event) { if(event.target==summaryModal) summaryModal.style.display="none"; }
-
-// Download summary PDF
-downloadSummaryBtn.onclick = function(){
-    const { jsPDF } = window.jspdf || {};
-    if(!jsPDF){showToast("jsPDF not loaded"); return;}
-    let rows=[...summaryTableBody.querySelectorAll('tr')].map(tr=>[...tr.children].map(td=>td.textContent));
-    if(rows.length===0){showToast("No summary to download"); return;}
-    let doc = new jsPDF();
-    doc.autoTable({head:[['Name','Subject','Projector','Status','Date','Check-in','Check-out']],body:rows});
-    doc.save("teacher_summary.pdf");
+data.marks[sub]={mid,exam};
 }
 
-// Submit
-submitBtn.onclick=()=>{
-    if(roleSelect.value==='teacher'){
-        if(!teacherName.value || !subject.value || !projectorName.value){showToast("Fill all fields"); return;}
-        attendanceData.push(addEntry(teacherName.value,subject.value,projectorName.value));
-        showToast("Attendance recorded!");
-        teacherName.value=''; subject.value=''; projectorName.value='';
-    } else {
-        const testPhone='+250794476085';
-        const testCode='123456';
-        if(adminPhone.value===testPhone && adminCode.value===testCode){
-            renderAdmin();
-            downloadBtn.style.display='block';
-            showToast("Admin login successful 🎉");
-        } else showToast("Unauthorized number or code ❌");
-    }
+students.push(data);
+
+localStorage.setItem("students",JSON.stringify(students));
+
+load();
+
+clearForm();
+
+alert("Saved Successfully");
 }
 
-// Download full PDF
-downloadBtn.onclick=()=>{
-    const { jsPDF } = window.jspdf || {};
-    if(!jsPDF){showToast("jsPDF not loaded"); return;}
-    let rows = attendanceData.map(e=>[e.name,e.sub,e.projector,e.status,e.date,e.checkIn,e.checkOut||'-']);
-    let doc = new jsPDF();
-    doc.autoTable({head:[['Name','Subject','Projector','Status','Date','Check-in','Check-out']],body:rows});
-    doc.save("full_attendance.pdf");
+function load(){
+
+let students=JSON.parse(localStorage.getItem("students")||"[]");
+
+let html="";
+
+students.forEach(s=>{
+
+html+=`
+<tr>
+
+<td>${s.name}</td>
+<td>${s.class}</td>
+<td>${s.sdms||"-"}</td>
+<td>${s.term}</td>
+
+<td>
+<button class="action-btn view-btn" onclick="view(${s.id})">View</button>
+
+<button class="action-btn delete-btn" onclick="deleteStudent(${s.id})">Delete</button>
+</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("list").innerHTML=html;
 }
-</script>
+
+function deleteStudent(id){
+
+let students=JSON.parse(localStorage.getItem("students")||"[]");
+
+students=students.filter(x=>x.id!=id);
+
+localStorage.setItem("students",JSON.stringify(students));
+
+load();
+
+document.getElementById("report").innerHTML="";
+}
+
+function clearAll(){
+
+if(confirm("Delete all students?")){
+
+localStorage.removeItem("students");
+
+load();
+
+document.getElementById("report").innerHTML="";
+}
+}
+
+function total(rec){
+
+let t=0;
+
+subjects.forEach(sub=>{
+
+let m=rec.marks[sub];
+
+t+=(m.mid||0)+(m.exam||0);
+
+});
+
+return t;
+}
+
+function rank(students,cls,terms){
+
+let filtered=students.filter(x=>x.class===cls);
+
+let map={};
+
+filtered.forEach(s=>{
+
+let key=s.sdms||s.name;
+
+if(!map[key]) map[key]={student:s,total:0};
+
+if(terms.includes(s.term)) map[key].total+=total(s);
+
+});
+
+let arr=Object.values(map);
+
+let max=subjects.length*100*terms.length;
+
+arr.forEach(x=>{
+
+x.percent=Math.round((x.total/max)*100);
+
+});
+
+arr.sort((a,b)=>b.percent-a.percent);
+
+return arr;
+}
+
+function buildTable(all,terms){
+
+let isAnnual=terms.length===3;
+
+let html=`<table class="table-report"><tr><th>SUBJECT</th>`;
+
+terms.forEach(t=>html+=`<th colspan="5">${t}</th>`);
+
+if(isAnnual) html+=`<th colspan="2">ANNUAL TERMS AVG</th>`;
+
+html+=`</tr><tr><th></th>`;
+
+terms.forEach(()=>html+=`<th>MID</th><th>EXAM</th><th>TOTAL</th><th>AVG %</th><th>REMARK</th>`);
+
+if(isAnnual) html+=`<th>AVG %</th><th>REMARK</th>`;
+
+html+=`</tr>`;
+
+let grand={};
+
+terms.forEach(t=>grand[t]=0);
+
+subjects.forEach(sub=>{
+
+html+=`<tr><td class="subject-col">${sub}</td>`;
+
+let annualSum=0,annualCount=0;
+
+terms.forEach(t=>{
+
+let r=all.find(x=>x.term===t);
+
+if(r){
+
+let m=r.marks[sub];
+
+let max=(sub==="P.E"||sub==="C.A")?20:100;
+
+let totalScore=m.mid+m.exam;
+
+let avg=Math.round((totalScore/max)*100);
+
+grand[t]+=avg;
+
+annualSum+=avg;
+
+annualCount++;
+
+html+=`
+<td>${m.mid}</td>
+<td>${m.exam}</td>
+<td>${totalScore}</td>
+<td>${avg}%</td>
+<td>${remark(avg)}</td>
+`;
+
+}else{
+
+html+=`<td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>`;
+}
+
+});
+
+if(isAnnual){
+
+let annAvg=Math.round(annualSum/annualCount);
+
+html+=`
+<td>${annAvg}%</td>
+<td>${remark(annAvg)}</td>
+`;
+}
+
+html+=`</tr>`;
+});
+
+html+=`<tr><td><b>TOTAL AVG</b></td>`;
+
+terms.forEach(t=>{
+
+let avg=Math.round(grand[t]/subjects.length);
+
+if(avg>100) avg=100;
+
+html+=`
+<td colspan="4">${avg}%</td>
+<td>${remark(avg)}</td>
+`;
+
+});
+
+if(isAnnual){
+
+let annTotal=0;
+
+for(let t of terms){
+annTotal+=Math.round(grand[t]/subjects.length);
+}
+
+let annAvg=Math.round(annTotal/terms.length);
+
+if(annAvg>100) annAvg=100;
+
+html+=`
+<td>${annAvg}%</td>
+<td>${remark(annAvg)}</td>
+`;
+}
+
+html+=`</tr>`;
+
+html+=`</table>`;
+
+return html;
+}
+
+function view(id){
+
+let students=JSON.parse(localStorage.getItem("students")||"[]");
+
+let s=students.find(x=>x.id==id);
+
+if(!s)return;
+
+let all=students.filter(x=>
+x.name===s.name &&
+x.class===s.class &&
+(x.sdms===s.sdms)
+);
+
+let terms=[];
+
+if(s.term==="TERM1") terms=["TERM1"];
+if(s.term==="TERM2") terms=["TERM1","TERM2"];
+if(s.term==="TERM3") terms=["TERM1","TERM2","TERM3"];
+
+let posList=rank(students,s.class,terms);
+
+let position=posList.findIndex(
+x=>x.student.sdms===s.sdms||x.student.name===s.name
+)+1;
+
+let outOf=posList.length;
+
+let html=`
+
+<div class="report">
+
+<div class="header-top">PUPIL REPORT CARD</div>
+
+<div class="line-input">
+NAME <span>${s.name}</span>
+CLASS <span>${s.class}</span>
+</div>
+
+<div class="line-input">
+TERM VIEW <span>${terms.join(" + ")}</span>
+</div>
+
+<div class="line-input">
+POSITION <span>${position}</span>
+OUT OF <span>${outOf}</span>
+</div>
+
+<div class="line-input">
+SDMS <span>${s.sdms||"-"}</span>
+</div>
+<div class="line-input">
+ACADEMIC YEAR 
+<span>
+${new Date().getMonth()+1 >= 1
+? new Date().getFullYear()+"/"+(new Date().getFullYear()+1)
+: (new Date().getFullYear()-1)+"/"+new Date().getFullYear()}
+</span>
+</div>
+
+<div class="term-title">SUBJECT RESULTS</div>
+
+`;
+
+html+=buildTable(all,terms);
+
+html += `
+
+<br><br>
+
+<div style="border:1px solid #000;padding:10px;font-size:12px;line-height:1.6">
+
+<p>
+<b>Daily Class Work:</b> ____________________ 
+<b>Daily attendance:</b> ____________________
+</p>
+
+<p>
+<b>Class teacher’s report:</b>
+____________________________________________
+</p>
+
+<p>
+<b>Sign and date:</b> ____________________ 
+<b>Next term begins on:</b> ____________
+</p>
+
+<p>
+<b>School fees:</b> ____________________
+</p>
+<b>Debt:</b> ____________ 
+<b>Crayons:</b> ____________________
+</p>
+
+<p>
+<b>Books:</b> ____________________
+</p>
+<b>Pencils:</b> ____________________
+</p>
+<b>Toilet papers:</b> ____________________
+</p>
+
+<p>
+<b>Head teacher’s report:</b>
+____________________________________________
+</p>
+
+</div>
+
+`;
+
+html+=`
+
+<br>
+
+<button onclick="editMarks(${s.id})">Edit Marks</button>
+
+<button onclick="window.print()">Print</button>
+
+<button onclick="hideReport()">Hide Report</button>
+
+</div>
+
+`;
+
+document.getElementById("report").innerHTML=html;
+}
+
+function clearForm(){
+
+document.getElementById("name").value="";
+document.getElementById("class").value="";
+document.getElementById("sdms").value="";
+
+render();
+}
+
+function hideReport(){
+
+document.getElementById("report").innerHTML="";
+}
+
+function editMarks(id){
+
+let students=JSON.parse(localStorage.getItem("students")||"[]");
+
+let s=students.find(x=>x.id==id);
+
+if(!s) return;
+
+document.getElementById("name").value=s.name;
+document.getElementById("class").value=s.class;
+document.getElementById("sdms").value=s.sdms||"";
+document.getElementById("term").value=s.term;
+
+subjects.forEach(sub=>{
+
+let m=s.marks[sub]||{mid:0,exam:0};
+
+document.getElementById(sub+"_mid").value=m.mid;
+document.getElementById(sub+"_exam").value=m.exam;
+
+});
+
+students=students.filter(x=>x.id!=id);
+
+localStorage.setItem("students",JSON.stringify(students));
+
+load();
+
+window.scrollTo(0,0);
+
+alert("Edit marks and click Save Student");
+}
+
+function addSubject(){
+
+let sub=prompt("Enter new subject name");
+
+if(!sub) return;
+
+sub=sub.toUpperCase();
+
+if(subjects.includes(sub)){
+
+alert("Subject exists");
+
+return;
+}
+
+subjects.push(sub);
+
+render();
+
+alert(sub+" added");
+}
+
+render();
+load();
+checkLogin();
+function printAllReports(){
+
+let students = JSON.parse(localStorage.getItem("students") || "[]");
+
+if(students.length === 0){
+alert("No students to print");
+return;
+}
+
+let printContent = "";
+
+students.forEach(s => {
+
+let all = students.filter(x =>
+x.name === s.name &&
+x.class === s.class &&
+x.sdms === s.sdms
+);
+
+let terms = [];
+
+if(s.term === "TERM1") terms = ["TERM1"];
+if(s.term === "TERM2") terms = ["TERM1","TERM2"];
+if(s.term === "TERM3") terms = ["TERM1","TERM2","TERM3"];
+
+let posList = rank(students, s.class, terms);
+
+let position = posList.findIndex(
+x => x.student.sdms === s.sdms || x.student.name === s.name
+) + 1;
+
+let outOf = posList.length;
+
+let html = `
+
+<div class="report" style="page-break-after:always;">
+
+<div class="header-top">PUPIL REPORT CARD</div>
+
+<div class="line-input">
+NAME <span>${s.name}</span>
+CLASS <span>${s.class}</span>
+</div>
+
+<div class="line-input">
+TERM VIEW <span>${terms.join(" + ")}</span>
+</div>
+
+<div class="line-input">
+POSITION <span>${position}</span>
+OUT OF <span>${outOf}</span>
+</div>
+
+<div class="line-input">
+SDMS <span>${s.sdms || "-"}</span>
+</div>
+
+<div class="term-title">SUBJECT RESULTS</div>
+
+`;
+
+html += buildTable(all, terms);
+
+html += `
+
+<br><br>
+
+<div style="border:1px solid #000;padding:10px;font-size:12px;line-height:1.6">
+
+<p>
+<b>Daily Class Work:</b> ____________________
+<b>Attendance:</b> ____________________
+</p>
+
+<p>
+<b>Class teacher’s report:</b>
+____________________________________________
+</p>
+
+<p>
+<b>Sign and date:</b> ____________________
+</p>
+
+<p>
+<b>School fees:</b> ____________________
+</p>
+
+</div>
+
+</div>
+
+`;
+
+printContent += html;
+
+});
+
+let printWindow = window.open("", "_blank");
+
+printWindow.document.write(`
+<html>
+<head>
+<title>All Reports</title>
+
+<style>
+
+body{
+font-family:Arial;
+padding:20px;
+}
+
+.report{
+border:3px solid #000;
+padding:15px;
+margin-bottom:20px;
+}
+
+.header-top{
+text-align:center;
+font-size:20px;
+font-weight:bold;
+color:green;
+}
+
+.line-input{
+display:flex;
+justify-content:space-between;
+gap:10px;
+margin:6px 0;
+font-size:13px;
+font-weight:bold;
+}
+
+.line-input span{
+flex:1;
+border-bottom:1px dotted #000;
+padding-left:5px;
+}
+
+.term-title{
+margin-top:10px;
+background:#eee;
+padding:6px;
+font-weight:bold;
+border-left:5px solid green;
+}
+
+.table-report{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+font-size:11px;
+}
+
+.table-report th,.table-report td{
+border:1px solid #000;
+padding:4px;
+text-align:center;
+}
+
+@media print{
+@page{
+size:A4 landscape;
+margin:10mm;
+}
+}
+
+</style>
+
+</head>
+
+<body onload="window.print()">
+
+${printContent}
+
 </body>
 </html>
+`);
+
+printWindow.document.close();
+
+}
+
+</script>
+
+</body>
+</html> 
